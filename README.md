@@ -65,8 +65,9 @@ ros2 launch acorn_maize_racer_gazebo acorn_race_eval.launch.py \
 
 The whole controller is in `scripts/freespace_racer.py`.
 
-The reference racer starts 5 seconds after launch (`start_delay:=5.0`), timing
-starts on the first `/cmd_vel`, the default simulated time limit is 180 seconds
-(`time_limit:=180.0`), and the JSON report is written to
-`/tmp/acorn_race_evaluation.json` (`report_file:=...`). When the report is
-written, the launch exits and shuts down the racer, ROS nodes, and Gazebo.
+The reference racer starts after `start_delay` (default 5 s) from
+`config/sim.yaml`, timing starts on the first `/cmd_vel`, the default
+simulated time limit is 180 seconds (`eval_time_limit`), and the JSON report
+is written to `/tmp/acorn_race_evaluation.json` (`eval_report`). When the
+report is written, the launch exits and shuts down the racer, ROS nodes, and
+Gazebo.
