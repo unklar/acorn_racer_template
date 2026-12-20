@@ -12,9 +12,10 @@ lidar:
     pitch: 0.3490658504        # default 20 deg downward tilt
     yaw: 0.0
 
+# RealSense cameras are disabled by default. Set enabled: true to load one.
 cameras:
   left:
-    enabled: true              # RealSense D435; topics /camera/left/...
+    enabled: false             # RealSense D435; topics /camera/left/...
     position:
       x: 0.0
       y: 0.20
@@ -24,7 +25,7 @@ cameras:
       pitch: 0.6
       yaw: 1.5707963268
   right:
-    enabled: true              # RealSense D435; topics /camera/right/...
+    enabled: false             # RealSense D435; topics /camera/right/...
     position:
       x: 0.0
       y: -0.20

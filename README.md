@@ -36,7 +36,9 @@ The evaluation launch auto-discovers it from
   metres relative to `base_footprint` with `z <= 0.50`; `rpy` is in radians and
   can be any orientation.
 - Cameras: up to two RealSense D435 units (`left`/`right`), each independently
-  enabled; position/rpy can be changed subject to the documented bounds.
+  enabled and **disabled by default** (`enabled: false`). Set `enabled: true`
+  to load a camera; disabled cameras are not spawned in Gazebo. Position/rpy
+  can be changed subject to the documented bounds.
 - Sensor FOV, range, noise, resolution, type, and other robot properties are
   fixed and validated by the simulator.
 
