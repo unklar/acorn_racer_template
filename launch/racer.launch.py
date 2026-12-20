@@ -1,3 +1,9 @@
+"""Standard racer launch entrypoint.
+
+Teams copy this package to acorn_racer_<team_name>, update the package name
+below, and keep this file at launch/racer.launch.py.
+"""
+
 from launch import LaunchDescription
 from launch_ros.actions import Node
 
