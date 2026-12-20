@@ -23,7 +23,24 @@ Update the package name in:
 
 Declare any dependencies you add in `package.xml`. Keep `launch/racer.launch.py`
 as the standard entrypoint — the evaluation launch includes it when run with
-`racer_package:=acorn_racer_<team_name>`.
+`racer_package:=acorn_racer_<team_name>`. If you add Python modules or custom
+resources, make sure they are installed in your `CMakeLists.txt`/`setup.py`.
+
+### Sensor configuration
+
+`config/sensors.yaml` configures the lidar and cameras for your team package.
+The evaluation launch auto-discovers it from
+`share/<racer_package>/config/sensors.yaml`.
+
+- Lidar: choose `vertical_lines` from `8, 16, 32, 64, 128`; position is in
+  metres relative to `base_footprint` with `z <= 0.50`; `rpy` is in radians and
+  can be any orientation.
+- Cameras: up to two RealSense D435 units (`left`/`right`), each independently
+  enabled; position/rpy can be changed subject to the documented bounds.
+- Sensor FOV, range, noise, resolution, type, and other robot properties are
+  fixed and validated by the simulator.
+
+See the workspace root `README.md` for the complete position bounds and rules.
 
 Build and test locally:
 
