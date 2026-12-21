@@ -53,6 +53,54 @@ class FreespaceTest(unittest.TestCase):
         self.assertAlmostEqual(linear, fr.DEFAULT_MAX_SPEED)
         self.assertAlmostEqual(angular, 0.0)
 
+    def test_sloped_ground_is_not_treated_as_obstacle(self):
+        xs = np.arange(0.5, 5.1, 0.5)
+        ys = np.arange(-2.0, 2.1, 0.5)
+        xx, yy = np.meshgrid(xs, ys)
+        ground = np.column_stack((
+            xx.ravel(), yy.ravel(), 0.35 * xx.ravel() + 0.10 * yy.ravel()))
+        linear, angular = fr.freespace_command(ground)
+        self.assertAlmostEqual(linear, fr.DEFAULT_MAX_SPEED)
+        self.assertAlmostEqual(angular, 0.0)
+
+    def test_obstacle_on_slope_is_detected(self):
+        xs = np.arange(0.5, 5.1, 0.5)
+        ys = np.arange(-2.0, 2.1, 0.5)
+        xx, yy = np.meshgrid(xs, ys)
+        ground = np.column_stack((
+            xx.ravel(), yy.ravel(), 0.35 * xx.ravel() + 0.10 * yy.ravel()))
+        obstacle = np.array([[1.0, 0.0, 0.35 + 0.6]])
+        points = np.vstack((ground, obstacle))
+        linear, angular = fr.freespace_command(points)
+        self.assertLess(linear, fr.DEFAULT_MAX_SPEED)
+
+    def _corridor_points(self, left_y, right_y):
+        xs = np.arange(0.5, 5.1, 0.5)
+        ys = np.arange(-2.0, 2.1, 0.5)
+        xx, yy = np.meshgrid(xs, ys)
+        ground = np.column_stack((xx.ravel(), yy.ravel(), np.zeros(xx.size)))
+        wall_x = np.arange(0.3, 5.1, 0.3)
+        walls = np.vstack((
+            np.column_stack((wall_x, np.full_like(wall_x, left_y),
+                             np.full_like(wall_x, 0.5))),
+            np.column_stack((wall_x, np.full_like(wall_x, right_y),
+                             np.full_like(wall_x, 0.5))),
+        ))
+        return np.vstack((ground, walls))
+
+    def test_narrow_corridor_drives_straight_between_plants(self):
+        points = self._corridor_points(0.4, -0.4)
+        linear, angular = fr.freespace_command(points)
+        self.assertAlmostEqual(linear, fr.DEFAULT_MAX_SPEED)
+        self.assertAlmostEqual(angular, 0.0, places=3)
+
+    def test_offset_in_corridor_steers_back_gently(self):
+        points = self._corridor_points(0.5, -0.32)
+        linear, angular = fr.freespace_command(points)
+        self.assertGreater(linear, 0.0)
+        self.assertGreater(angular, 0.0)
+        self.assertLess(angular, fr.DEFAULT_MAX_TURN_RATE)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,12 +56,17 @@ ros2 launch acorn_maize_racer_gazebo acorn_race_eval.launch.py \
 ## How the reference freespace example works
 
 1. Subscribe to `/ouster/points`.
-2. Rotate the tilted lidar points into the level robot frame and ignore points
-   at ground height.
+2. Rotate the tilted lidar points into the level robot frame, estimate the
+   local ground plane from the lowest forward points so uphill/downhill
+   terrain is not mistaken for obstacles, and ignore points near that ground
+   plane.
 3. Split the forward view into **left**, **center**, and **right** sectors and
-   find the nearest obstacle in each sector.
-4. Publish `/cmd_vel`: stay centered between left and right obstacles, slow
-   down for an obstacle ahead, and turn toward the more open side when blocked.
+   find the nearest obstacle in each sector. Also evaluate candidate headings
+   with a corridor about as wide as the robot, ignoring foliage that overhangs
+   beside a narrow track.
+4. Publish `/cmd_vel`: stay centered between the side obstacles, slow down for
+   an obstacle ahead, and make proportional heading corrections toward the
+   most open corridor instead of alternating between hard left/right turns.
 
 The whole controller is in `scripts/freespace_racer.py`.
 
